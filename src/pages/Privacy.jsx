@@ -8,7 +8,7 @@ export default function Privacy() {
   return (
     <article className="max-w-3xl mx-auto px-5 py-14 sm:py-20 prose prose-stone prose-a:text-[#5e7056]">
       <h1>Confidentialité et données personnelles</h1>
-      <p>Dernière mise à jour : 2 novembre 2026.</p>
+      <p>Dernière mise à jour : 16 décembre 2026.</p>
       <h2>Qui est responsable de vos données ?</h2>
       <p>
         {profile.name}, {profile.displayAddress}. Pour toute question ou pour
