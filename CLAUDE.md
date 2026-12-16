@@ -4,16 +4,20 @@ Site React 18 + Vite + Tailwind d’Alaïs Tavernier, naturopathe à Vacqueyras.
 
 ## Vérifier avant publication
 
-Exécuter `npm run check`, `npm run test:e2e` et `npm audit`. Ne pas pousser directement sur main : branche → PR → contrôles et preview Netlify → merge. Le merge déclenche la production. Préserver les modifications locales et ne pas inclure HANDOFF.md ou un fichier d’identifiants dans un commit.
+Exécuter `npm run check`, `npm run test:e2e` et `npm audit`. Ne pas pousser directement sur main : branche → PR → contrôles → merge. Préserver les modifications locales et ne pas inclure HANDOFF.md ou un fichier d’identifiants dans un commit.
 
 Production : https://alais-tavernier-naturopathe.fr
-Site Netlify : `e9872838-c910-4bf1-9797-eb046ce90f69` (`lucent-cucurucho-5d32b0`). Vérifier cet ID, car d’anciens liens CLI pointaient vers un autre site. L’état réel du deploy Netlify fait foi en cas de statut GitHub bloqué.
+Hébergement (depuis le 16/12/2026) : VPS Netcup `159.195.86.141`, app Coolify `site-tatie (netcup)` (uuid `9q4tgmtgtpky35jw1ydhbo6l`, projet « Site Tatie (Alais Tavernier) »). `Dockerfile` : build Vite + pré-rendu, puis `server.mjs` (Node 24, sans dépendance) sert `dist/` avec les mêmes en-têtes, URL propres (`/x.html` → 301 `/x`), redirection `/admin` et vraie 404 que l’ancien `netlify.toml`. Redirection http et www → `https://alais-tavernier-naturopathe.fr` en 301, un seul saut : middleware Traefik `canon-<uuid>` dans les étiquettes personnalisées de l’app (le middleware partagé `redirect-to-https` du VPS fait du 302, ne pas le modifier). DNS chez GoDaddy (`ns81/82.domaincontrol.com`), A `@` et `www` → `159.195.86.141`. Mise en ligne : redéployer l’app dans Coolify. Coolify construit sans `.git` : le `lastmod` du sitemap prend alors la date du build. Ancien site Netlify `lucent-cucurucho-5d32b0` (`e9872838-c910-4bf1-9797-eb046ce90f69`) conservé pour retour arrière, builds automatiques coupés (`stop_builds`) ; `netlify.toml` et `netlify/` restent pour cette raison mais ne sont plus servis.
 
 ## Routage et rendu
 
 BrowserRouter et pré-rendu HTML intégral au build. Onze routes publiques, dont `/about`, `/fleurs-de-bach` et `/confidentialite`, plus une 404. `scripts/prerender.mjs` génère les pages, le sitemap, `llms.txt` (résumé pour les assistants IA, via `src/utils/llms.js`) et `version.json` à partir des routes connues et des données. Les anciennes URL en hash sont migrées par main.jsx, en préservant le paramètre admin.
 
 Garder le contenu public visible dès le HTML initial ; ne pas réintroduire une liste de sections vide au premier rendu, une cascade de Suspense au-dessus de la ligne de flottaison ou des animations qui masquent le contenu avant JavaScript. MotionConfig respecte la réduction des mouvements. Les FAQ utilisent details/summary et restent utilisables sans JavaScript.
+
+## CMS et audience : retirés de la production (16/12/2026)
+
+Alaïs n’utilisait pas le CMS. La version Netcup ne sert aucune fonction : connexion admin, publication, envoi de photos et statistiques d’audience n’existent plus côté serveur (`/api/*` répond 404, sauf `/api/audience/event` qui répond 204 sans rien enregistrer). Le bandeau de consentement est retiré et la page confidentialité l’indique. Le code d’édition (`?admin`, `src/components/admin`, contextes) reste dans le front, inerte : le retirer est un chantier à part, avec comparaison visuelle. Les 7 compteurs d’audience Netlify Blobs (404 octets) n’ont pas été repris. Les paragraphes ci-dessous décrivent l’ancien fonctionnement sur Netlify.
 
 ## CMS et sécurité
 
