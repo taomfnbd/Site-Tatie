@@ -15,6 +15,13 @@ BrowserRouter et pré-rendu HTML intégral au build. Onze routes publiques, dont
 
 Garder le contenu public visible dès le HTML initial ; ne pas réintroduire une liste de sections vide au premier rendu, une cascade de Suspense au-dessus de la ligne de flottaison ou des animations qui masquent le contenu avant JavaScript. MotionConfig respecte la réduction des mouvements. Les FAQ utilisent details/summary et restent utilisables sans JavaScript.
 
+## Suivi SEO (16/12/2026)
+
+- [!] Site en 503 du 09/12 ~23h30 au 16/12 ~17h30 (crédits du compte Netlify gratuit épuisés, partagés avec d’autres sites), puis bascule sur Netcup. Exclure cette semaine de toute comparaison Search Console.
+- Une semaine de 503 = panne temporaire pour Google : pas de réindexation massive. Vers le 22-23/12, rapport Pages : si « Erreur de serveur (5xx) » apparaît, « Valider la correction » ; vérifier l’accueil et les pages prestations par Inspection de l’URL. Vers le 30/12, clics et impressions revenus au niveau d’avant ?
+- Accès Search Console : la propriété n’est sur aucun des comptes Google de Tao (taomarigoulo, taocopywriting, contact@performai). Probablement sur le compte d’Alaïs (2 TXT google-site-verification dans le DNS GoDaddy) : lui demander d’ajouter taomarigoulo@gmail.com comme utilisateur.
+- Surveillance : le site est dans la sonde du serveur production (`/root/monitoring/sites.txt`, toutes les 5 min, alerte Telegram) depuis le 16/12.
+
 ## CMS et audience : retirés de la production (16/12/2026)
 
 Alaïs n’utilisait pas le CMS. La version Netcup ne sert aucune fonction : connexion admin, publication, envoi de photos et statistiques d’audience n’existent plus côté serveur (`/api/*` répond 404, sauf `/api/audience/event` qui répond 204 sans rien enregistrer). Le bandeau de consentement est retiré et la page confidentialité l’indique. Le code d’édition (`?admin`, `src/components/admin`, contextes) reste dans le front, inerte : le retirer est un chantier à part, avec comparaison visuelle. Les 7 compteurs d’audience Netlify Blobs (404 octets) n’ont pas été repris. Les paragraphes ci-dessous décrivent l’ancien fonctionnement sur Netlify.
