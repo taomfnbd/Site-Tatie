@@ -4,7 +4,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends git && rm -rf /
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
 COPY . .
-RUN git config --global --add safe.directory /app && npm run build
+RUN npm run build
 
 FROM node:24-bookworm-slim
 WORKDIR /app
