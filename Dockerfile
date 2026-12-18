@@ -10,7 +10,7 @@ FROM node:24-bookworm-slim
 WORKDIR /app
 ENV NODE_ENV=production PORT=3000
 COPY --from=build --chown=node:node /app/dist ./dist
-COPY --chown=node:node server.mjs ./
+COPY --chown=node:node server.mjs healthcheck.cjs ./
 USER node
 EXPOSE 3000
 CMD ["node", "server.mjs"]
